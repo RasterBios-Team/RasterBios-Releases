@@ -1,0 +1,72 @@
+# RasterBios - pierwsze uruchomienie w Windows x64
+
+Przygotuj paczkę `RasterBios-Windows-x64.zip` i własny obraz płyty PlayStation.
+Na początek możesz użyć wbudowanego trybu startu bez pliku BIOS.
+
+## 1. Rozpakuj program
+
+Kliknij archiwum prawym przyciskiem, wybierz **Wyodrębnij wszystkie** i otwórz
+rozpakowany folder. Uruchom **RasterBios.exe**. Drugi plik, `RasterBios.Core.exe`,
+zostaw w tym samym folderze. Aplikacja uruchomi go po wybraniu gry.
+
+Jeśli widzisz tylko pliki źródłowe i `CMakeLists.txt`, masz paczkę dla programistów.
+Użyj wydania Windows x64 albo wykonaj kroki z sekcji „Kompilacja w Windows”
+w pliku README.md dołączonym do źródeł.
+
+## 2. Wybierz grę
+
+- **Jedna gra** - w zakładce **Biblioteka** kliknij **Otwórz plik** i wskaż obraz płyty.
+- **Kolekcja gier** - kliknij **Wybierz folder**, wskaż katalog z grami,
+  zaznacz tytuł na liście i kliknij **Uruchom grę**.
+
+Obsługiwane formaty to CUE, BIN, IMG, ISO, PBP i CHD. Jeśli gra ma plik CUE
+i kilka plików BIN, wybierz CUE i zachowaj nazwy oraz układ katalogów wszystkich
+ścieżek. W grze wielopłytowej zacznij od pierwszej płyty. Gdy gra poprosi
+o zmianę, naciśnij **F6** i wskaż obraz następnej płyty.
+
+## 3. Sprawdź sterowanie
+
+Możesz od razu użyć klawiatury. Jeśli wolisz pad, podłącz go przed uruchomieniem
+gry. W zakładce **Kontroler** sprawdź reakcję przycisków i ustaw martwą strefę
+lewego drążka. W grze drążek zastępuje przyciski kierunkowe.
+
+| Funkcja | Klawiatura gracza 1 |
+|---|---|
+| Start / Select | Enter / Backspace |
+| Kierunki | Strzałki |
+| Krzyżyk / kółko | Z / X |
+| Kwadrat / trójkąt | A / S |
+| L1 / R1 | Q / W |
+| L2 / R2 | 1 / 2 |
+| Pauza emulatora / wznowienie | Spacja |
+| Pełny ekran / okno | F11 |
+| Wybór slotu zapisu | Ctrl + cyfra od 1 do 5 |
+| Zapis / wczytanie stanu | F5 / F9 |
+| Zamknięcie gry | Esc |
+
+Przed wyjściem zapisz postęp. [Jak korzystać z karty pamięci i szybkich zapisów](INSTRUKCJA_ZAPISOW.md).
+
+## 4. Dopasuj obraz i dźwięk
+
+Na pierwszą próbę zostaw ustawienia domyślne. Zmiany w **Ustawieniach**
+zastosują się przy kolejnym uruchomieniu gry.
+
+- **Grafika HD** - na zgodnej karcie NVIDIA z Direct3D 11 wybierz **CPU + GPU**
+  i **Bezpośrednio na GPU**. Ustaw **Rozdzielczość renderowania** na 720p,
+  a jeśli gra działa płynnie, wypróbuj 1080p.
+- **Pełny ekran** - zaznacz tę opcję lub użyj **F11** w grze. Rozdzielczość
+  wyjściowa określa rozmiar okna. Czarne pasy po bokach zachowują proporcje 4:3.
+- **Dźwięk** - jeśli słyszysz krótkie przerwy, wypróbuj **Stabilne audio**.
+  Większy zapas dźwięku może nieznacznie zwiększyć opóźnienie.
+
+## Gdy gra się nie uruchamia
+
+| Objaw | Co sprawdzić |
+|---|---|
+| Brakuje pliku RasterBios.Core.exe | Rozpakuj ponownie całe wydanie Windows do jednego folderu. |
+| Biblioteka jest pusta | Kliknij **Odśwież** lub wskaż obraz bezpośrednio przez **Otwórz plik**. |
+| Nie można otworzyć CUE | Sprawdź, czy pliki BIN wskazane w CUE są obok niego lub w jego podfolderach. |
+| Czarny ekran albo niedostępne HD | Wybierz rasteryzację **CPU** z prezentacją **SDL** i uruchom grę ponownie. |
+
+Jeśli problem wraca, w **Ustawieniach** kliknij **Otwórz ostatni log**.
+Zanotuj tytuł gry, format obrazu i ostatni komunikat błędu.
