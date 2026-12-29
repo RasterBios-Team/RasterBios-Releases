@@ -2,6 +2,8 @@
 
 ## Jak zapisać stan gry
 
+Jeśli RasterBios automatycznie przechodzi przez menu za pomocą nagranych klawiszy, **Ctrl+1-5**, **F5** i **F9** działają po ostatnim zdarzeniu nagrania. W trybie testowym `--sdl-replay-only` pozostają wyłączone przez całą sesję.
+
 1. Uruchom grę z launchera **RasterBios**.
 2. W dowolnym momencie, nawet w trakcie walki, wybierz slot skrótem **Ctrl+1**, **Ctrl+2**, **Ctrl+3**, **Ctrl+4** albo **Ctrl+5**. Domyślnie wybrany jest slot 1.
 3. Naciśnij **F5**, żeby zapisać bieżący moment gry. Jeśli w slocie był już zapis, poprzedni plik trafi do kopii `.bak`.
@@ -11,6 +13,29 @@
 1. Uruchom tę samą grę.
 2. Wybierz slot, w którym zapisałeś stan, np. **Ctrl+2**.
 3. Naciśnij **F9**. Gra wróci do zapisanego momentu.
+
+W wersji 0.2.0 uruchomienie gry z pliku stanu i wczytanie przez F9 zachowują
+ten sam rytm próbkowania dźwięku. Jeśli odtwarzasz starsze nagranie przycisków,
+gra może zareagować inaczej, szczególnie w wyścigach. Sam plik zapisu
+nie wymaga konwersji.
+
+RasterBios 0.2.0 odczytuje szybkie zapisy RBST od v1 do v19. Wersję pliku dobiera
+automatycznie. Możesz nadal używać F5 i F9 bez konwertowania starszych stanów.
+
+- **v15-v17** zachowują kolejno modulację wysokości dźwięku i stan generatora
+  szumu SPU, płynne zmiany głośności oraz zmiany oczekujące na kolejną próbkę.
+- **v18** przechowuje nagłówek ostatniego sektora CD-ROM dla polecenia GetlocL.
+- **RBST v19** jest potrzebny, gdy rejestr GPUREAD przechowuje niezerową odpowiedź
+  na zapytanie o ustawienia lub wersję GPU z grupy GP1(10h-1Fh). Po wczytaniu
+  gra może odczytać tę samą wartość. W starszych stanach ta wartość wynosi zero.
+
+Numer wersji RBST dotyczy szybkich zapisów .rbstate. Karty pamięci .mcd
+zachowują dotychczasowy format. Do sprawdzenia obrazu możesz osobno uruchomić
+240p Test Suite PS1. Program testowy jest opcjonalny i nie jest częścią paczki.
+
+Zapis sprzed v9 nie zawiera ustawień filtrów pogłosu. Po jego wczytaniu efekt wróci, gdy gra ponownie skonfiguruje pogłos. Nowsze formaty zachowują m.in. pogłos, oczekujące zdarzenia BIOS-u oraz stan kontrolerów, karty pamięci i sterownika płyty.
+
+Przy aktualizacji rozpakuj **RasterBios.exe** i **RasterBios.Core.exe** z tego samego archiwum. Starszy launcher może pokazać „nieprawidłowy plik” przy poprawnym zapisie z nowszego rdzenia. Zachowaj kopię pliku i jego kopii zapasowej, zanim użyjesz ponownie F5 w tym slocie. Przed powrotem do starszego wydania zapisz postępy w grze na karcie pamięci.
 
 ## Jak wysłać szybki zapis innej osobie
 

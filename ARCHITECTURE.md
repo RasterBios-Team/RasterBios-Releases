@@ -1,6 +1,6 @@
 # Jak działa RasterBios
 
-**Wersja 0.1.0 · Windows x64**
+**Wersja 0.2.0 · Windows x64**
 
 Projekt i realizacja **Proxo** przy współpracy z **Eggy**
 
@@ -28,7 +28,7 @@ flowchart TD
     RAM -->|DMA| GPU
     GPU --> Raster["Rasteryzacja CPU lub CPU + GPU"]
     Raster --> Screen["Obraz na ekranie"]
-    CD -->|Dźwięk XA| SPU["Układ dźwiękowy SPU"]
+    CD -->|Dźwięk XA i CD-DA| SPU["Układ dźwiękowy SPU"]
     CPU -->|Sterowanie głosami| SPU
     SPU --> PCM["Kolejka PCM i wyjście audio"]
 ```
@@ -71,6 +71,12 @@ Kolejność ma znaczenie, szczególnie gdy gra nakłada cień na narysowane już
 | **CPU** | Procesor komputera oblicza piksele. SDL prezentuje obraz w oknie gry. |
 | **CPU + GPU** | Procesor przygotowuje polecenia, a zgodne partie figur przetwarzają programy obliczeniowe Direct3D 11 na karcie graficznej. Rdzeń zachowuje też możliwość rysowania na CPU. |
 
+Gra może sprawdzić ustawienia GPU poleceniami GP1(10h-1Fh). Indeksy 2-5
+zwracają okno tekstury, narożniki obszaru rysowania lub przesunięcie.
+Indeks 7 zwraca rewizję 2, a 8 zwraca zero. Pozostałe indeksy zachowują
+poprzednią odpowiedź. Odczyt danych z VRAM ma pierwszeństwo. Format RBST v19
+zachowuje niezerową odpowiedź w rejestrze GPUREAD.
+
 ### Co zmienia rozdzielczość HD
 
 Gra nadal korzysta z pamięci obrazu **VRAM o rozmiarze 1 MiB** (1024 × 512
@@ -83,7 +89,7 @@ jest rysowana z większą liczbą próbek. Na przykład ukośny brzeg drogi w 10
 może być gładszy, podczas gdy liście palmy w oddali nadal mają widoczne
 kwadratowe piksele. Szczegóły liści pochodzą z oryginalnej tekstury gry.
 
-W wersji 0.1.0 tryby **720p, 1080p i 1440p** wymagają zgodnej karty NVIDIA
+W tej kompilacji tryby **720p, 1080p i 1440p** wymagają zgodnej karty NVIDIA
 z Direct3D 11, rasteryzacji **CPU + GPU** i prezentacji **Bezpośrednio na GPU**.
 Rozdzielczość renderowania określa szczegółowość geometrii. Rozmiar okna
 i pełny ekran określają, jak gotowy obraz zostanie pokazany na monitorze.
@@ -92,8 +98,15 @@ i pełny ekran określają, jak gotowy obraz zostanie pokazany na monitorze.
 
 Układ **SPU** obsługuje 24 głosy. Dekoduje próbki ADPCM, zmienia głośność
 każdego głosu w czasie i miesza kanały stereo. Dźwięk strumieniowany z płyty
-w formacie XA-ADPCM trafia do wspólnego miksu. Za dekodowanie obrazu
-w sekwencjach filmowych odpowiada **MDEC**.
+w formacie XA-ADPCM i ścieżki CD-DA z obrazów CUE/BIN trafiają do wspólnego
+miksu. Rdzeń stosuje interpolację Gaussa i obsługuje pogłos SPU. Głos może
+korzystać ze wspólnego generatora szumu lub modulować wysokość następnego głosu.
+Za dekodowanie obrazu w sekwencjach filmowych odpowiada **MDEC**.
+
+Na każdą próbkę stereo przypada 768 cykli maszyny. Zmiany głośności kanałów
+i całego miksu wchodzą w życie na granicy próbki. Jeśli zapis powstał po
+640 cyklach od poprzedniej próbki, do następnej pozostaje 128 cykli.
+Tak samo działa wczytanie przy starcie i użycie **F9** w trakcie gry.
 
 Rdzeń przekazuje próbki stereo PCM do kolejki z częstotliwością 44,1 kHz.
 Urządzenie audio pobiera je porcjami. Krótki zastój emulacji może opróżnić
@@ -109,8 +122,14 @@ dane na żądanie, dzięki czemu nie musi trzymać całej płyty w pamięci RAM.
 | Format | Jak emulator odczytuje dane |
 |---|---|
 | CUE i BIN | Plik CUE opisuje układ ścieżek i wskazuje pliki z danymi. Gdy masz komplet CUE/BIN, otwórz CUE. |
-| BIN, IMG, ISO | Emulator odczytuje sektory bezpośrednio z obrazu. |
+| BIN, IMG, ISO | Emulator odczytuje sektory bezpośrednio z obrazu. W ISO rozpoznaje też sektory o rozmiarze 2352 bajtów. |
 | PBP, CHD | Emulator pobiera bloki zawierające żądane sektory, w razie potrzeby je rozpakowuje i zachowuje część w pamięci podręcznej. |
+
+W części obrazów CHD ścieżka opisana jako Mode 1 zawiera sektory Mode 2 XA.
+RasterBios sprawdza nagłówek sektora i deskryptor systemu plików, żeby
+odnaleźć dane bez modyfikowania obrazu. Podczas odczytu polecenie **GetlocL**
+zwraca grze nagłówek ostatniego zdekodowanego sektora. Szybki zapis RBST v18
+zachowuje ten nagłówek.
 
 Podczas gry **F6** pozwala zmienić płytę. Rdzeń odtwarza otwarcie pokrywy
 napędu, wymianę nośnika i ponowne uruchomienie napędu. Gra zachowuje stan

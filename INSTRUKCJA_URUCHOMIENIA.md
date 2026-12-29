@@ -3,6 +3,11 @@
 Przygotuj paczkę `RasterBios-Windows-x64.zip` i własny obraz płyty PlayStation.
 Na początek możesz użyć wbudowanego trybu startu bez pliku BIOS.
 
+Jeśli aktualizujesz program, zamknij grę i launcher. Skopiuj katalog
+`%LOCALAPPDATA%\RasterBios\saves` oraz używane karty pamięci z innych folderów.
+Rozpakuj nową wersję do osobnego katalogu. Zostaw poprzednią do czasu
+sprawdzenia, czy gra wczytuje Twoje postępy.
+
 ## 1. Rozpakuj program
 
 Kliknij archiwum prawym przyciskiem, wybierz **Wyodrębnij wszystkie** i otwórz
@@ -21,7 +26,8 @@ w pliku README.md dołączonym do źródeł.
 
 Obsługiwane formaty to CUE, BIN, IMG, ISO, PBP i CHD. Jeśli gra ma plik CUE
 i kilka plików BIN, wybierz CUE i zachowaj nazwy oraz układ katalogów wszystkich
-ścieżek. W grze wielopłytowej zacznij od pierwszej płyty. Gdy gra poprosi
+ścieżek. Otwarcie samego pliku BIN ze ścieżką danych może pozbawić grę
+muzyki CD-DA. W grze wielopłytowej zacznij od pierwszej płyty. Gdy gra poprosi
 o zmianę, naciśnij **F6** i wskaż obraz następnej płyty.
 
 ## 3. Sprawdź sterowanie
@@ -42,6 +48,7 @@ lewego drążka. W grze drążek zastępuje przyciski kierunkowe.
 | Pełny ekran / okno | F11 |
 | Wybór slotu zapisu | Ctrl + cyfra od 1 do 5 |
 | Zapis / wczytanie stanu | F5 / F9 |
+| Zmiana płyty na prośbę gry | F6 |
 | Zamknięcie gry | Esc |
 
 Przed wyjściem zapisz postęp. [Jak korzystać z karty pamięci i szybkich zapisów](INSTRUKCJA_ZAPISOW.md).
@@ -66,7 +73,10 @@ zastosują się przy kolejnym uruchomieniu gry.
 | Brakuje pliku RasterBios.Core.exe | Rozpakuj ponownie całe wydanie Windows do jednego folderu. |
 | Biblioteka jest pusta | Kliknij **Odśwież** lub wskaż obraz bezpośrednio przez **Otwórz plik**. |
 | Nie można otworzyć CUE | Sprawdź, czy pliki BIN wskazane w CUE są obok niego lub w jego podfolderach. |
+| Brakuje muzyki, filmów lub dialogów | Sprawdź kompletność obrazu płyty. Jeśli masz kilka plików BIN, otwórz plik CUE. |
+| Szybki zapis jest niedostępny | Wybierz właściwą płytę i slot. Upewnij się, że oba pliki EXE pochodzą z tego samego wydania. |
 | Czarny ekran albo niedostępne HD | Wybierz rasteryzację **CPU** z prezentacją **SDL** i uruchom grę ponownie. |
 
 Jeśli problem wraca, w **Ustawieniach** kliknij **Otwórz ostatni log**.
-Zanotuj tytuł gry, format obrazu i ostatni komunikat błędu.
+Zanotuj wersję RasterBios, tytuł i region gry, numer płyty, format obrazu,
+tryb grafiki i ostatni komunikat błędu. Przed udostępnieniem logu usuń prywatne ścieżki.
