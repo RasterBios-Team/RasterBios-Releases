@@ -19,7 +19,7 @@ Emulator PlayStation 1 dla Windows x64. Projekt i realizacja **Proxo** przy wsp�
 - **Diagnostyka.** W 240p Test Suite PS1 sprawdziliśmy start obu wariantów
   i wybór Drop Shadow Test w menu wersji EMU. Obrazy testowe pobiera się osobno.
 
-[Sprawdzone gry i ograniczenia](#sprawdzone-gry)
+[Sprawdzone gry](#sprawdzone-gry)
 
 ## Pierwsze uruchomienie
 
@@ -42,29 +42,19 @@ mogą nie otworzyć nowych szybkich zapisów RBST v19.
 
 ## Sprawdzone gry
 
-W trakcie prac nad v0.2.0 sprawdziliśmy rozgrywkę w **11 tytułach**.
-Tabela opisuje przetestowane fragmenty. Dalsze etapy, inne wersje regionalne
-i pozostałe tryby mogą działać inaczej.
+Sprawdziliśmy wybrane fragmenty rozgrywki w 11 grach.
 
-| Gra | Co sprawdziliśmy | Ograniczenia i wskazówki |
-|---|---|---|
-| Alien Trilogy | Walka, przejście do drugiej misji i muzyka CD-DA | Otwórz CUE z kompletem ścieżek BIN. |
-| Alone in the Dark: The New Nightmare | Gra Aline, zmiana płyty, zapis w celi i odczyt po ponownym uruchomieniu | Przypisz wspólną kartę obu płytom. |
-| Castlevania: Symphony of the Night | Początek gry Richterem i wejście po schodach do sali | Test objął początek gry. |
-| Crash Bash | Crashball, Battle i Tournament | W dłuższych sesjach zdarzały się przerwy w dźwięku. Wypróbuj Stabilne audio. |
-| Crash Team Racing | Trzy okrążenia Crash Cove, Adventure i tryby dla dwóch osób | Starsze nagrania sterowania mogą dać inny przebieg wyścigu. |
-| Gran Turismo | Start i jazda z rywalami w Arcade Mode | Test zakończyliśmy na pierwszym okrążeniu. |
-| Gran Turismo 2 | Jazda w próbach licencyjnych B-1 i B-4 na drugiej płycie | Wyścig z rywalami pozostaje do sprawdzenia. |
-| Silent Hill | Ulica, kawiarnia, walka i odczyt zapisu Cafe z karty | Przy dużym obciążeniu komputera mogą wystąpić przerwy w dźwięku. |
-| Spider-Man | Poruszanie się po dachach i wspinaczka | W testowanej kopii brakowało części danych. Filmy i dźwięk XA wymagają sprawdzenia na pełnym obrazie. |
-| Spyro the Dragon | Sterowanie i eksploracja w Artisans | Test dotyczy pierwszej części serii. |
-| Tekken 3 | Walki w Arcade i Team Battle | Płynność zależy od sprzętu i wybranej rozdzielczości. |
-
-Osobny test rozruchu objął **151 obrazów płyt** z 146 różnymi identyfikatorami.
-Wszystkie osiągnęły milion cykli emulacji. Ten krótki test sprawdzał otwarcie
-obrazu i start programu gry. Nie potwierdza dojścia do menu ani kompletności płyty.
-
-W sekcji **Assets** wybierz archiwum Windows. Automatyczne archiwa **Source code** zawierają tylko pliki tej strony i dokumentację. Kod emulatora pozostaje prywatny.
+- Alien Trilogy
+- Alone in the Dark: The New Nightmare
+- Castlevania: Symphony of the Night
+- Crash Bash
+- Crash Team Racing
+- Gran Turismo
+- Gran Turismo 2
+- Silent Hill
+- Spider-Man
+- Spyro the Dragon
+- Tekken 3
 
 ## Informacje o projekcie
 
