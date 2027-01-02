@@ -14,12 +14,12 @@ Jeśli RasterBios automatycznie przechodzi przez menu za pomocą nagranych klawi
 2. Wybierz slot, w którym zapisałeś stan, np. **Ctrl+2**.
 3. Naciśnij **F9**. Gra wróci do zapisanego momentu.
 
-W wersji 0.2.0 uruchomienie gry z pliku stanu i wczytanie przez F9 zachowują
+Od wersji 0.2.0 uruchomienie gry z pliku stanu i wczytanie przez F9 zachowują
 ten sam rytm próbkowania dźwięku. Jeśli odtwarzasz starsze nagranie przycisków,
 gra może zareagować inaczej, szczególnie w wyścigach. Sam plik zapisu
 nie wymaga konwersji.
 
-RasterBios 0.2.0 odczytuje szybkie zapisy RBST od v1 do v19. Wersję pliku dobiera
+RasterBios 0.3.0 odczytuje szybkie zapisy RBST od v1 do v22. Wersję pliku dobiera
 automatycznie. Możesz nadal używać F5 i F9 bez konwertowania starszych stanów.
 
 - **v15-v17** zachowują kolejno modulację wysokości dźwięku i stan generatora
@@ -28,6 +28,22 @@ automatycznie. Możesz nadal używać F5 i F9 bez konwertowania starszych stanó
 - **RBST v19** jest potrzebny, gdy rejestr GPUREAD przechowuje niezerową odpowiedź
   na zapytanie o ustawienia lub wersję GPU z grupy GP1(10h-1Fh). Po wczytaniu
   gra może odczytać tę samą wartość. W starszych stanach ta wartość wynosi zero.
+
+W wersji 0.3.0 zapis wykonany w trakcie obsługi przerwania może
+otrzymać format **RBST v20**. Pozwala on po F9 wrócić do wątku wybranego przez
+grę. Wydanie 0.2.0 nie odczyta takiego pliku. Jeśli planujesz wrócić do 0.2.0,
+zachowaj poprzedni slot lub zapisz grę na karcie pamięci w menu gry.
+
+**RBST v21** zapisuje poziomy zakres obrazu ustawiony przez grę. Dzięki temu
+po F9 widzisz tę samą szerokość obrazu, także w trakcie rozmowy przez Codec.
+W starszym zapisie szerokość wynika
+z trybu obrazu, dopóki gra ponownie nie ustawi zakresu wyświetlania.
+Wydanie 0.2.0 nie odczytuje v21.
+
+**RBST v22** zachowuje postęp trwającego transferu DMA4 do lub z pamięci
+dźwięku. Po F9 transfer zakończy się w tym samym momencie emulacji.
+Jeśli chcesz wrócić do
+starszej wersji emulatora, zachowaj osobny slot lub skorzystaj z karty pamięci.
 
 Numer wersji RBST dotyczy szybkich zapisów .rbstate. Karty pamięci .mcd
 zachowują dotychczasowy format. Do sprawdzenia obrazu możesz osobno uruchomić

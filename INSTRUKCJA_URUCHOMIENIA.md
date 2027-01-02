@@ -46,6 +46,9 @@ lewego drążka. W grze drążek zastępuje przyciski kierunkowe.
 | L2 / R2 | 1 / 2 |
 | Pauza emulatora / wznowienie | Spacja |
 | Pełny ekran / okno | F11 |
+| Zmiana siły filtra CRT | F10 |
+| Zrzut ekranu PNG | F12 |
+| Przyspieszenie bez dźwięku | Przytrzymaj Tab |
 | Wybór slotu zapisu | Ctrl + cyfra od 1 do 5 |
 | Zapis / wczytanie stanu | F5 / F9 |
 | Zmiana płyty na prośbę gry | F6 |
@@ -58,13 +61,64 @@ Przed wyjściem zapisz postęp. [Jak korzystać z karty pamięci i szybkich zapi
 Na pierwszą próbę zostaw ustawienia domyślne. Zmiany w **Ustawieniach**
 zastosują się przy kolejnym uruchomieniu gry.
 
-- **Grafika HD** - na zgodnej karcie NVIDIA z Direct3D 11 wybierz **CPU + GPU**
+- **Karta graficzna** - pozostaw **Automatycznie** lub wybierz kartę z listy.
+  Ustawienie działa w trybie **CPU + GPU**.
+- **Grafika HD** - na zgodnej karcie z obsługą Direct3D 11 wybierz **CPU + GPU**
   i **Bezpośrednio na GPU**. Ustaw **Rozdzielczość renderowania** na 720p,
   a jeśli gra działa płynnie, wypróbuj 1080p.
+- **Porównuj PS1 i HD przy starcie** - w trybie HD zaznacz tę opcję, aby
+  widzieć po lewej natywny obraz PS1, a po prawej tę samą scenę w HD.
+  **F7** przełącza porównanie, **F8** ukrywa lub pokazuje linię i podpisy.
+  Klawisze **[** i **]** przesuwają granicę co 5 punktów procentowych.
+  Skróty działają tylko w bieżącej sesji. Ustawienie startowe zmienisz w launcherze.
 - **Pełny ekran** - zaznacz tę opcję lub użyj **F11** w grze. Rozdzielczość
   wyjściowa określa rozmiar okna. Czarne pasy po bokach zachowują proporcje 4:3.
 - **Dźwięk** - jeśli słyszysz krótkie przerwy, wypróbuj **Stabilne audio**.
   Większy zapas dźwięku może nieznacznie zwiększyć opóźnienie.
+
+## 5. Menu Gra
+
+- **CRT** przyciemnia linie obrazu. Wybierz poziom subtelny, średni lub mocny.
+  **F10** zmienia poziom tylko na czas sesji. Poniżej 480 pikseli wysokości obrazu
+  filtr pozostaje wyłączony. W widoku porównawczym działa po obu stronach.
+- **Pro HUD** włącza licznik FPS, pokazuje aktywny raster CPU lub GPU,
+  oznaczenie HD i pasek zapełnienia kolejki dźwięku. XA lub CD-DA oznacza
+  ostatnią aktywność odczytu dźwięku z płyty. W pozostałych chwilach widać SPU.
+  Kilka źródeł może grać jednocześnie.
+- **F12** zapisuje obraz okna gry z filtrem i licznikiem w PNG.
+  Otwórz **Gra > Folder zrzutów ekranu**. Zapis może na moment zatrzymać obraz.
+- Przytrzymaj **Tab**, żeby przyspieszyć grę bez dźwięku. Po puszczeniu
+  klawisza wróci zwykłe tempo. Szybkość zależy od komputera i gry.
+- **Zamień strzałki z WASD** przenosi kierunki na WASD, a wcześniejsze
+  funkcje tych liter na odpowiednie strzałki. Osobno możesz zamienić Z z X.
+
+### Profil wybranej gry
+
+Wybierz tytuł w bibliotece, ustaw obraz, dźwięk i klawisze, a następnie wybierz
+**Gra > Zapisz ustawienia dla wybranej gry**. Launcher zastosuje tę kopię przy
+każdym starcie płyty o tym samym identyfikatorze. Menu nadal pokazuje ustawienia
+globalne. Aby zmienić profil, zapisz go ponownie. **Przywróć ustawienia globalne
+dla gry** usuwa tylko profil ustawień. Wspólną kartę przypisuj nadal w zapisach gry.
+Zmiana profilu nie usuwa karty ani stanów. BIOS pozostaje ustawieniem globalnym.
+
+### Powtórki z klawiatury
+
+1. W bibliotece wybierz płytę i **Gra > Nagraj grę z klawiatury**.
+2. Gra wystartuje w trybie hybrydowym bez wcześniejszych zapisów. Użyj klawiatury
+   i zakończ grę klawiszem **Esc**. Nagranie bez sterowania nie utworzy pliku.
+3. Znajdziesz plik `.rbreplay` w **Gra > Folder powtórek**. Do odtworzenia wybierz
+   tę samą płytę, **Gra > Odtwórz powtórkę** i zapisany plik.
+
+Plik zawiera identyfikator gry, cykl zakończenia i zdarzenia klawiatury.
+Potrzebujesz własnego obrazu płyty i tej samej wersji rdzenia. Inne wydanie gry
+lub zmiana taktowania emulacji może zmienić przebieg. W tych sesjach pad, trwała
+karta, zmiana płyty i szybkie zapisy są wyłączone. **Esc** kończy odtwarzanie.
+
+### Komunikaty w trakcie gry
+
+Gdy urządzenie graficzne przestanie odpowiadać, emulator spróbuje przejść na CPU.
+Po trzech kolejnych niepełnych porcjach dźwięku może zasugerować w tytule okna
+włączenie **Stabilnego audio**. Opcję możesz włączyć przed kolejnym uruchomieniem.
 
 ## Gdy gra się nie uruchamia
 

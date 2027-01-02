@@ -1,6 +1,6 @@
 # Jak działa RasterBios
 
-**Wersja 0.2.0 · Windows x64**
+**Wersja 0.3.0 · Windows x64**
 
 Projekt i realizacja **Proxo** przy współpracy z **Eggy**
 
@@ -89,10 +89,22 @@ jest rysowana z większą liczbą próbek. Na przykład ukośny brzeg drogi w 10
 może być gładszy, podczas gdy liście palmy w oddali nadal mają widoczne
 kwadratowe piksele. Szczegóły liści pochodzą z oryginalnej tekstury gry.
 
-W tej kompilacji tryby **720p, 1080p i 1440p** wymagają zgodnej karty NVIDIA
-z Direct3D 11, rasteryzacji **CPU + GPU** i prezentacji **Bezpośrednio na GPU**.
+Tryby **720p, 1080p i 1440p** wymagają zgodnej karty z obsługą Direct3D 11,
+rasteryzacji **CPU + GPU** i prezentacji **Bezpośrednio na GPU**.
+Możesz wybrać kartę w ustawieniach lub pozostawić wybór automatyczny.
+Rasteryzacja i bezpośrednia prezentacja korzystają z tej samej karty.
 Rozdzielczość renderowania określa szczegółowość geometrii. Rozmiar okna
 i pełny ekran określają, jak gotowy obraz zostanie pokazany na monitorze.
+
+### Porównanie PS1 i HD
+
+W trybie HD klawisz **F7** pokazuje obok siebie natywny obraz PS1 i tę samą
+scenę w wyższej rozdzielczości. Filtr CRT i linia podziału zmieniają obraz
+wyjściowy. Nie modyfikują pamięci obrazu emulowanej konsoli.
+
+Na Intel UHD (8086:4688) przy renderowaniu 720p i 1080p renderer może
+odświeżyć tylko zmienione obszary po transferze pamięci obrazu.
+Jeśli nie ma pewności, które dane pozostały aktualne, odświeża całość.
 
 ## Dźwięk i odtwarzanie filmów
 
