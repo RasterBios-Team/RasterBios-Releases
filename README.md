@@ -1,25 +1,8 @@
-# RasterBios 0.2.0
+# RasterBios 0.3.0
 
 Emulator PlayStation 1 dla Windows x64. Projekt i realizacja **Proxo** przy współpracy z **Eggy**.
 
 **[Pobierz RasterBios dla Windows x64](https://github.com/RasterBios-Team/RasterBios-Releases/releases/latest/download/RasterBios-Windows-x64.zip)** · [Wszystkie wydania i aktualizacje](https://github.com/RasterBios-Team/RasterBios-Releases/releases)
-
-## Co nowego w v0.2.0
-
-- **Gry i obrazy płyt.** Poprawiliśmy wykrywanie sektorów w obrazach CHD i ISO,
-  obsługę ścieżek CUE i odczyt pozycji napędu. W Gran Turismo 2 można już
-  rozpocząć próbę B-1, która wcześniej kończyła się czarnym ekranem.
-- **Dźwięk.** RasterBios odtwarza muzykę CD-DA z wielościeżkowych obrazów CUE/BIN.
-  Poprawiliśmy pogłos i modulację dźwięku. Przy wczytywaniu zapisu z pliku
-  i przez F9 emulator zachowuje ten sam rytm próbkowania.
-- **Obraz.** Poprawiliśmy rysowanie krawędzi i utrzymanie szczegółów HD
-  przy przejściach między scenami w Silent Hill. Obsługa zapytań GP1(10h-1Fh)
-  przywraca obraz w Ping Pong PS1. Szybkie zapisy RBST v19 zachowują
-  niezerową odpowiedź GPU.
-- **Diagnostyka.** W 240p Test Suite PS1 sprawdziliśmy start obu wariantów
-  i wybór Drop Shadow Test w menu wersji EMU. Obrazy testowe pobiera się osobno.
-
-[Sprawdzone gry](#sprawdzone-gry)
 
 ## Pierwsze uruchomienie
 
@@ -32,29 +15,51 @@ Jeśli system zgłosi brak MSVCP140 lub VCRUNTIME140, zainstaluj [Microsoft Visu
 
 [Instrukcja uruchomienia i sterowania](INSTRUKCJA_URUCHOMIENIA.md) · [Zapisy i zmiana płyt](INSTRUKCJA_ZAPISOW.md)
 
+## Nowości w wersji 0.3.0
+
+- Wybierz kartę graficzną w ustawieniach lub pozostaw wybór automatyczny.
+- Naciśnij **F7**, aby porównać obraz PS1 i HD. Klawisze **[** i **]** przesuwają granicę, a **F8** ukrywa lub pokazuje oznaczenia.
+- Użyj **F10** do zmiany filtra CRT, **F12** do zapisania zrzutu PNG i **Tab** do chwilowego przyspieszenia gry bez dźwięku.
+- W menu **Gra** znajdziesz profile ustawień, Pro HUD i powtórki z klawiatury.
+- Szybkie zapisy obsługują formaty RBST od v1 do v22.
+
+Na zintegrowanej karcie graficznej zacznij od 720p. Jeśli gra zwalnia,
+wyłącz porównanie PS1 i HD lub wybierz niższą rozdzielczość renderowania.
+
 ## Aktualizacja programu
 
 Zamknij grę i launcher. Skopiuj folder `%LOCALAPPDATA%\RasterBios\saves`
 oraz karty pamięci przechowywane poza nim. Rozpakuj nowe wydanie do osobnego
 folderu. Używaj obu plików EXE z tego samego archiwum. Przed powrotem do
 starszej wersji zapisz postęp w menu gry na karcie pamięci. Starsze wydania
-mogą nie otworzyć nowych szybkich zapisów RBST v19.
+mogą nie otworzyć nowych szybkich zapisów RBST v20-v22.
 
 ## Sprawdzone gry
 
-Sprawdziliśmy wybrane fragmenty rozgrywki w 11 grach.
+RasterBios przetestowaliśmy w 18 grach.
 
 - Alien Trilogy
 - Alone in the Dark: The New Nightmare
 - Castlevania: Symphony of the Night
 - Crash Bash
 - Crash Team Racing
+- DOOM
 - Gran Turismo
 - Gran Turismo 2
+- Harry Potter and the Chamber of Secrets
+- Metal Gear Solid
+- Nightmare Creatures
+- Nightmare Creatures II
+- Ping Pong PS1
+- Rayman 2: The Great Escape
 - Silent Hill
 - Spider-Man
 - Spyro the Dragon
 - Tekken 3
+
+## Sprawdzone programy diagnostyczne
+
+- 240p Test Suite PS1
 
 ## Informacje o projekcie
 
